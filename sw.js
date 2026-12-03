@@ -5,7 +5,7 @@
      pengguna menekan "Perbarui" di banner (pesan 'SKIP_WAITING').
    - Progres dan catatan ada di localStorage, tidak disentuh service worker.
    Ubah angka CACHE di bawah bila ingin memaksa pembersihan cache lama. */
-const CACHE = 'kuis-uas-v1';
+const CACHE = 'kuis-uas-v2';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

@@ -1,69 +1,69 @@
-# Latihan Soal UAS · PGSD Semester 5
+# Latihan Soal UAS
 
-Aplikasi web untuk berlatih soal pilihan ganda UAS PGSD Semester 5. Cukup dibuka lewat browser, tanpa akun dan tanpa instal. Bisa dipasang ke layar utama HP seperti aplikasi, dan tetap bisa dibuka saat offline.
+Sarana belajar mandiri untuk mahasiswa PGSD Universitas Terbuka. Berisi soal pilihan ganda (soal baru dan soal lama) per mata kuliah, lengkap dengan pembahasan. Saat ini tersedia semester 5.
 
-## Isi
+> Ini bukan situs resmi Universitas Terbuka. Bila ada perbedaan, cocokkan dengan modul dan kunci resmi dari dosen.
 
-- **1.124 soal** dari **6 mata kuliah**
-- **Soal Baru 🔥** dan **Soal Lama** untuk setiap mata kuliah
+**Tautan aplikasi:** _isi dengan alamat GitHub Pages setelah diaktifkan (lihat bagian "Untuk pengelola")._
 
-| Kode | Mata kuliah |
-|------|-------------|
-| SPGK4411 | Pembelajaran Tematik Terintegrasi di SD |
-| SPGK4410 | Strategi Pembelajaran Kontemporer di SD |
-| SPGK4202 | Konsep Dasar IPA di SD |
-| SPGK4103 | Geometri & Pengukuran Dasar di SD |
-| FSIK4102 | Komunikasi Personal Bermedia |
-| FSIK4107 | Psikologi Komunikasi |
+## Cara memakai di HP
 
-## Fitur
+1. Buka tautan aplikasi di Chrome (Android) atau Safari (iPhone).
+2. Pasang ke layar utama agar terbuka seperti aplikasi dan bisa dipakai tanpa internet:
+   - **Chrome:** menu titik tiga, lalu **Tambahkan ke layar utama** (atau **Instal aplikasi**).
+   - **Safari:** tombol bagikan, lalu **Tambah ke Layar Utama**.
+3. Pilih semester atau cari mata kuliah. Setiap mata kuliah meminta sandi (diminta sekali saja per perangkat; minta ke admin lewat WhatsApp bila belum punya).
+4. Mulai latihan atau ujian.
 
-- **Mode latihan:** periksa jawaban per soal, lengkap dengan pembahasan.
-- **Mode ujian:** soal dikerjakan dulu, dinilai setelah dikumpulkan, dengan pengatur waktu.
-- **Tandai ragu** untuk soal yang ingin dicek ulang.
-- **Catatan pribadi** di setiap soal.
-- **Penanda mata kuliah dan versi** (Soal Baru atau Soal Lama) di setiap kartu soal.
-- **Tampilan:** tema terang, gelap, atau kertas; pilihan warna aksen; ukuran teks bisa diperbesar atau diperkecil (A− / A+).
-- **Responsif:** nyaman di HP, tablet, dan laptop.
-- **Offline dan bisa dipasang** sebagai aplikasi (PWA).
+## Simpan cadangan progres
 
-## Privasi dan data
+Progres, tanda ragu, dan catatan hanya tersimpan di browser perangkat. Data bisa hilang jika data situs dihapus atau HP diganti.
 
-Progres, tanda ragu, catatan, dan pengaturan tampilan disimpan di **penyimpanan browser** pada perangkat yang dipakai (localStorage). Tidak ada data yang dikirim ke server.
+Buka halaman mata kuliah, cari bagian **Cadangan progres**, lalu pilih **Simpan cadangan**. File yang tersimpan bisa dipulihkan lewat **Pulihkan dari file**, termasuk di perangkat lain.
 
-Konsekuensinya: progres tidak berpindah antarperangkat, dan akan hilang jika data situs browser dihapus.
+## Untuk pengelola
 
-## Struktur file
+### Mengaktifkan GitHub Pages
 
-```
-index.html            ← seluruh aplikasi (tampilan, skrip, soal, gambar)
-sw.js                 ← service worker (cache dan mode offline)
-manifest.webmanifest  ← pengaturan pemasangan sebagai aplikasi
-icon-192.png          ← ikon
-icon-512.png          ← ikon
-apple-touch-icon.png  ← ikon untuk iPhone/iPad
-README.md             ← berkas ini
-```
+1. Unggah semua file di folder ini ke repo (langsung di folder utama, bukan di dalam subfolder).
+2. Buka **Settings**, lalu **Pages**.
+3. Pada **Build and deployment**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu **Save**.
+4. Tunggu satu sampai dua menit. Alamat situs akan muncul di halaman yang sama, biasanya berbentuk `https://NAMA-PENGGUNA.github.io/NAMA-REPO/`.
+5. Tempel alamat itu di bagian "Tautan aplikasi" di atas.
 
-Keenam berkas aplikasi harus berada di folder yang sama.
+### Isi repo
 
-## Cara memakai
+| File | Fungsi |
+| --- | --- |
+| `index.html` | Seluruh aplikasi (soal, pembahasan, tampilan) |
+| `manifest.webmanifest` | Nama dan ikon saat dipasang ke layar utama |
+| `sw.js` | Mode offline dan pemberitahuan pembaruan |
+| `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png` | Ikon aplikasi |
 
-1. Buka alamat situsnya di browser.
-2. Pilih versi soal dan mata kuliah, lalu mulai latihan atau ujian.
-3. (Opsional) Pasang ke layar utama lewat menu browser: **Tambahkan ke layar utama** atau **Instal aplikasi**.
+Semua file harus berada di folder yang sama.
 
-## Cara menerbitkan lewat GitHub Pages
+### Merilis pembaruan
 
-1. Unggah semua berkas di atas ke repositori GitHub.
-2. Buka **Settings → Pages**.
-3. Pada **Build and deployment**, pilih **Deploy from a branch**, pilih branch `main` dan folder `/ (root)`, lalu **Save**.
-4. Tunggu sekitar 1–2 menit. Alamat situsnya akan tampil di halaman yang sama.
+Setiap kali `index.html` diubah (misalnya memperbaiki kunci atau menambah soal):
 
-## Memperbarui
+1. Naikkan `VERSION` di bagian atas `sw.js` (misalnya `v1.0` menjadi `v1.1`).
+2. Ubah teks "Versi 1.0 · Desember 2026" di `index.html` (cari kata `Versi 1.0`) agar sama.
+3. Unggah ulang kedua file.
 
-Unggah ulang `index.html` (dan berkas lain yang berubah) ke repositori. Halaman memakai jaringan lebih dulu, jadi versi terbaru tampil begitu perangkat online. Jika isi `sw.js` berubah, muncul banner **Versi baru tersedia**. Ketuk **Perbarui** untuk memakainya; progres tetap aman.
+Pengguna akan melihat banner "Versi baru tersedia" dan progres mereka tetap aman. Tanpa langkah 1, HP yang sudah memasang aplikasi bisa tetap memakai versi lama.
 
-## Catatan
+### Mengganti sandi mata kuliah
 
-Pembahasan dirangkum dari modul mata kuliah dan dapat mengandung kekeliruan. Soal yang kunci atau isinya bermasalah diberi tanda ⚠. Jadikan ini bahan latihan, bukan rujukan tunggal.
+Setiap mata kuliah punya sandi sendiri. Di `index.html` hanya tersimpan sidik SHA-256 sandi (bukan sandinya), di baris `var PW=` pada blok skrip yang diawali komentar "Sandi per mata kuliah".
+
+1. Buka aplikasi di komputer, tekan F12, buka tab **Console**, lalu jalankan `gateHash('SPGK4411','sandi-baru')` (ganti kode dan sandinya). Huruf besar atau kecil dan tanda hubung tidak berpengaruh.
+2. Salin hasilnya (deretan 64 karakter) ke kode mata kuliah yang sama di `var PW=`.
+3. Ikuti langkah "Merilis pembaruan" di atas (naikkan `VERSION` dan teks versi, lalu unggah ulang).
+
+Perangkat yang sudah memasukkan sandi lama akan diminta sandi baru. Jangan menulis sandi asli di README ini karena repo bersifat publik.
+
+Catatan: kunci ini hanya menjaga pintu masuk di tampilan aplikasi. Soal tetap tersimpan di `index.html` dan bisa dibaca orang yang paham membuka sumber halaman. Untuk perlindungan yang sebenarnya, isi soal perlu dienkripsi per mata kuliah.
+
+### Laporan soal
+
+Tombol **Laporkan soal ini** di bawah tiap pembahasan membuka WhatsApp dengan pesan terisi (nomor soal, mata kuliah, versi, dan awal kalimat soal). Nomor tujuannya ada di `index.html` (cari `wa.me`).

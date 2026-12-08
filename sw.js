@@ -1,10 +1,11 @@
 // Naikkan VERSION setiap kali index.html diubah, supaya pengguna mendapat banner "Versi baru tersedia".
-const VERSION = 'v1.1';
+const VERSION = 'v1.2';
 const CACHE = 'soal-uas-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+  // cache:'reload' = ambil langsung dari server, bukan dari cache HTTP browser (yang bisa menyimpan index.html lama).
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', e => {

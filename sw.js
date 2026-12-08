@@ -1,5 +1,5 @@
 // Naikkan VERSION setiap kali index.html diubah, supaya pengguna mendapat banner "Versi baru tersedia".
-const VERSION = 'v1.2';
+const VERSION = 'v20';
 const CACHE = 'soal-uas-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
